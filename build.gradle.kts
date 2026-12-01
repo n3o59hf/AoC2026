@@ -1,16 +1,13 @@
 plugins {
     kotlin("jvm") version "2.4.21"
+    application
 }
 
-group = "org.example"
+group = "lv.n3o.aoc2026"
 version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
-}
-
-dependencies {
-    testImplementation(kotlin("test"))
 }
 
 kotlin {
@@ -19,4 +16,8 @@ kotlin {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+application {
+    mainClass = "lv.n3o.aoc2026.MainKt"
 }

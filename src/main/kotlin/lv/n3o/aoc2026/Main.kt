@@ -4,8 +4,8 @@ import lv.n3o.aoc2026.days.*
 
 fun main() {
 
-    val day = Day02()
+    val day = Day03()
 
     println(day.t1Result)
     println(day.t2Result)
-    }
+}

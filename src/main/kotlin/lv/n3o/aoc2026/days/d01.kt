@@ -1,20 +1,9 @@
 package lv.n3o.aoc2026.days
 
-data class Day01(
-    val input: List<Int> = object{}.javaClass.classLoader.getResourceAsStream("day01.txt").reader().readAllLines().map { it.toInt() },
-    val t1 : (List<Int>) -> Int = ::t1,
-    val t2: (List<Int>) -> Int = ::t2
-) {
-    val t1Result
-        get() = t1(input)
+import lv.n3o.aoc2026.util.Day
+import lv.n3o.aoc2026.util.readResourceLines
 
-    val t2Result
-        get() = t2(input)
-
-}
-
-
-
+fun day01() = Day(readResourceLines("day01.txt").map { it.toInt() }, ::t1, ::t2)
 
 private fun t1(input: List<Int> ): Int {
     val count: MutableMap<Int,Int> = hashMapOf()

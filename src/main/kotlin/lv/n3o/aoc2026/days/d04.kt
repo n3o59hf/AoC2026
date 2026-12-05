@@ -1,19 +1,9 @@
 package lv.n3o.aoc2026.days
 
-import kotlin.collections.joinToString
+import lv.n3o.aoc2026.util.Day
+import lv.n3o.aoc2026.util.readResourceLines
 
-data class Day04(
-    val input: List<String> = object {}.javaClass.classLoader.getResourceAsStream("day04.txt").reader().readAllLines(),
-    val t1: (List<String>) -> Int = ::t1,
-    val t2: (List<String>) -> Int = ::t2
-) {
-    val t1Result
-        get() = t1(input)
-
-    val t2Result
-        get() = t2(input)
-
-}
+fun day04() = Day(readResourceLines("day04.txt"), ::t1, ::t2)
 
 private fun getPatternLength(barcode: String): Int {
     var i = 0

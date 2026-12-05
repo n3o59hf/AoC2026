@@ -1,17 +1,9 @@
 package lv.n3o.aoc2026.days
 
-data class Day03(
-    val input: List<String> = object {}.javaClass.classLoader.getResourceAsStream("day03.txt").reader().readAllLines(),
-    val t1: (List<String>) -> Int = ::t1,
-    val t2: (List<String>) -> Int = ::t2
-) {
-    val t1Result
-        get() = t1(input)
+import lv.n3o.aoc2026.util.Day
+import lv.n3o.aoc2026.util.readResourceLines
 
-    val t2Result
-        get() = t2(input)
-
-}
+fun day03() = Day(readResourceLines("day03.txt"), ::t1, ::t2)
 
 private fun List<String>.t(x: Int, y: Int) = when {
     x < 0 -> false
@@ -20,7 +12,6 @@ private fun List<String>.t(x: Int, y: Int) = when {
     this[y].length <= x -> false
     else -> this[y][x] == '#'
 }
-
 
 private fun t1(input: List<String>): Int {
     var squares = 0
@@ -55,12 +46,16 @@ private fun t2(input: List<String>): Int {
             if (char == '#') {
 
                 val maxSquare = minOf(x, y)
-                    for (i in 1..maxSquare) {
-                        if (input.t(x - i, y) && input.t(x, y - i) && input.t(x - i, y - i)) squares++
-                    }
-                for (i in 1..maxOf(x,y)) {
+                for (i in 1..maxSquare) {
+                    if (input.t(x - i, y) && input.t(x, y - i) && input.t(x - i, y - i)) squares++
+                }
+                for (i in 1..maxOf(x, y)) {
                     for (j in 1..maxOf(x, y)) {
-                        if (input.t(x - i, y - j) && input.t(x+(j-i), y - (i+j)) && input.t(x + j, y - i)) squares++
+                        if (input.t(x - i, y - j) && input.t(x + (j - i), y - (i + j)) && input.t(
+                                x + j,
+                                y - i
+                            )
+                        ) squares++
                     }
                 }
             }

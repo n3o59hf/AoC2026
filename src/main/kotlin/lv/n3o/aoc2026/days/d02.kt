@@ -1,19 +1,9 @@
 package lv.n3o.aoc2026.days
 
-data class Day02(
-    val input: List<Char> = object {}.javaClass.classLoader.getResourceAsStream("day02.txt").reader().readAllAsString()
-        .toCharArray().toList(),
-    val t1: (List<Char>) -> Int = ::t1,
-    val t2: (List<Char>) -> Int = ::t2
-) {
-    val t1Result
-        get() = t1(input)
+import lv.n3o.aoc2026.util.Day
+import lv.n3o.aoc2026.util.readResourceText
 
-    val t2Result
-        get() = t2(input)
-
-}
-
+fun day02() = Day(readResourceText("day02.txt").toList(), ::t1, ::t2)
 
 private fun t1(input: List<Char>): Int {
     val distanceTravelled = sequence<Pair<Pair<Char, Char>, Int>> {
@@ -30,8 +20,6 @@ private fun t1(input: List<Char>): Int {
             }
         }
     }.toMap()
-
-    println(distanceTravelled)
 
     return input.fold(Pair('r', 0), { acc, x ->
         Pair(x, acc.second + distanceTravelled[Pair(acc.first, x)]!!)

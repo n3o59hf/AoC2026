@@ -1,11 +1,32 @@
 package lv.n3o.aoc2026
 
 import lv.n3o.aoc2026.days.*
+import lv.n3o.aoc2026.util.Day
+private val days: Map<Int, () -> Day<*, *>> = sortedMapOf(
+    1 to ::day01,
+    2 to ::day02,
+    3 to ::day03,
+    4 to ::day04,
+)
 
-fun main() {
+@Suppress("RedundantNullableReturnType")
+private val specificDays: Set<Int>? = setOf(4)
+//private val specificDays: Set<Int>? = null
 
-    val day = Day04()
+private fun runDay(number: Int, factory: () -> Day<*, *>) {
+    println("=== Day %02d ===".format(number))
+    val day = factory()
+    println("Task 1: ${day.t1Result}")
+    println("Task 2: ${day.t2Result}")
+}
 
-    println(day.t1Result)
-    println(day.t2Result)
+fun main(args: Array<String>) {
+    val selected: Set<Int>? = when {
+        args.isEmpty() -> specificDays
+        args.any { it.equals("all", ignoreCase = true) } -> null
+        else -> args.map { it.toInt() }.toSet()
+    }
+
+    val toRun = days.filterKeys { selected == null || it in selected }
+    toRun.forEach { (number, factory) -> runDay(number, factory) }
 }

@@ -19,3 +19,9 @@ fun readResourceText(name: String): String =
 
 fun readResourceLines(name: String): List<String> =
     readResourceText(name).lines().let { if (it.lastOrNull() == "") it.dropLast(1) else it }
+
+fun <T> readGrid(name: String, mapper: (Char) -> T): Map<C2, T> {
+    return readResourceText(name).lines().flatMapIndexed { y, line ->
+        line.mapIndexed { x, c -> C2(x, y) to mapper(c) }
+    }.toMap()
+}

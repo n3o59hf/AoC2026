@@ -11,10 +11,11 @@ private val days: Map<Int, () -> Day<*, *>> = sortedMapOf(
     6 to ::day06,
     7 to ::day07,
     8 to ::day08,
+    9 to ::day09,
 )
 
 @Suppress("RedundantNullableReturnType")
-private val specificDays: Set<Int>? = setOf(8)
+private val specificDays: Set<Int>? = setOf(days.keys.max())
 //private val specificDays: Set<Int>? = null
 
 private fun runDay(number: Int, factory: () -> Day<*, *>) {

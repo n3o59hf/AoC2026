@@ -1,17 +1,15 @@
 package lv.n3o.aoc2026.util
 
-import lv.n3o.aoc2026.days.Tile
-import lv.n3o.aoc2026.days.getCell
-
 fun <K, V> List<Map<K, V>>.commonEntries(): Map<K, V> {
     if (isEmpty()) return emptyMap()
 
     return map { it.entries }.reduce { acc, entries -> acc.intersect(entries) }.associate { it.key to it.value }
 }
 
+fun <T : Any> Map<C2, T>.getCell(x: Int, y: Int, default: T) = this[C2(x, y)] ?: default
 
 @Suppress("unused")
-fun Map<C2, Tile>.print() {
+fun <T : Any> Map<C2, T>.print(default: Char = ' ', f: (T) -> Char) {
     if (keys.isEmpty()) {
         println("X")
         return
@@ -25,7 +23,7 @@ fun Map<C2, Tile>.print() {
 
     for (y in minY..maxY) {
         val row = StringBuilder()
-        for (x in minX..maxX) row.append(getCell(x, y).symbol)
+        for (x in minX..maxX) row.append(get(C2(x, y))?.let { f(it) } ?: default)
         println(row)
     }
 }

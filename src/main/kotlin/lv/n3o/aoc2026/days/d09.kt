@@ -1,13 +1,10 @@
 package lv.n3o.aoc2026.days
 
-import lv.n3o.aoc2026.util.C2
-import lv.n3o.aoc2026.util.Day
-import lv.n3o.aoc2026.util.commonEntries
-import lv.n3o.aoc2026.util.readGrid
+import lv.n3o.aoc2026.util.*
 
 fun day09(): Day<*, *> = Day(readGrid("day09.txt", Tile::mapper), ::t1, ::t2)
 
-sealed class Tile(
+private sealed class Tile(
     val value: Int,
     val symbol: Char,
     val left: Boolean = false,
@@ -37,10 +34,10 @@ sealed class Tile(
 
 }
 
-fun Map<C2, Tile>.getCell(x: Int, y: Int) = this[C2(x, y)] ?: Tile.Obstruction
+private fun Map<C2, Tile>.getCell(x: Int, y: Int) = this.getCell(x, y, Tile.Obstruction)
 
 
-fun quickRepair(input: Map<C2, Tile>): Map<C2, Tile> {
+private fun quickRepair(input: Map<C2, Tile>): Map<C2, Tile> {
     val map = input.toMutableMap()
     val maxX = map.keys.maxOf { it.x }
     val maxY = map.keys.maxOf { it.y }
@@ -74,13 +71,13 @@ fun quickRepair(input: Map<C2, Tile>): Map<C2, Tile> {
 }
 
 
-fun t1(input: Map<C2, Tile>): Long {
+private fun t1(input: Map<C2, Tile>): Long {
     val map = quickRepair(input)
 
     return map.entries.sumOf { (c, t) -> (1 + c.y + 1000 * c.x).toLong() * t.value.toLong() }
 }
 
-fun Map<C2, Tile>.findDamagedSeqgment(x: Int, y: Int): Set<C2> {
+private fun Map<C2, Tile>.findDamagedSeqgment(x: Int, y: Int): Set<C2> {
     val toCheck = ArrayDeque<C2>()
     val damaged = mutableSetOf<C2>()
     toCheck.addLast(C2(x, y))
@@ -101,7 +98,7 @@ fun Map<C2, Tile>.findDamagedSeqgment(x: Int, y: Int): Set<C2> {
     return damaged
 }
 
-fun fillSeqment(input: Map<C2, Tile>, segment: List<C2>): List<Map<C2, Tile>> {
+private fun fillSeqment(input: Map<C2, Tile>, segment: List<C2>): List<Map<C2, Tile>> {
     if (segment.isEmpty()) return listOf(mapOf())
 
     val current = segment.first()
@@ -124,7 +121,7 @@ fun fillSeqment(input: Map<C2, Tile>, segment: List<C2>): List<Map<C2, Tile>> {
 
 }
 
-fun Map<C2, Tile>.connections(c: C2): List<C2> {
+private fun Map<C2, Tile>.connections(c: C2): List<C2> {
     val ret = mutableListOf<C2>()
     val tile = getCell(c.x, c.y)
     if (tile.right) ret.add(C2(c.x + 1, c.y))
@@ -135,13 +132,13 @@ fun Map<C2, Tile>.connections(c: C2): List<C2> {
     return ret
 }
 
-fun Map<C2, Tile>.hasNoValidCandidate(c: C2): Boolean = Tile.values.none { tile ->
+private fun Map<C2, Tile>.hasNoValidCandidate(c: C2): Boolean = Tile.values.none { tile ->
     tile.allowed(
         getCell(c.x - 1, c.y), getCell(c.x + 1, c.y), getCell(c.x, c.y - 1), getCell(c.x, c.y + 1)
     )
 }
 
-fun Map<C2, Tile>.strandsAdjacentDamaged(cell: C2, exclude: C2): Boolean {
+private fun Map<C2, Tile>.strandsAdjacentDamaged(cell: C2, exclude: C2): Boolean {
     val neighbors = listOf(
         C2(cell.x - 1, cell.y), C2(cell.x + 1, cell.y), C2(cell.x, cell.y - 1), C2(cell.x, cell.y + 1)
     )
@@ -150,9 +147,9 @@ fun Map<C2, Tile>.strandsAdjacentDamaged(cell: C2, exclude: C2): Boolean {
     }
 }
 
-fun Map<C2, Tile>.getNextPath(prev: C2, curr: C2): C2? = connections(curr).singleOrNull { it != prev }
+private fun Map<C2, Tile>.getNextPath(prev: C2, curr: C2): C2? = connections(curr).singleOrNull { it != prev }
 
-fun Map<C2, Tile>.checkLoopLength(start: C2): Int? {
+private fun Map<C2, Tile>.checkLoopLength(start: C2): Int? {
     if (get(start) == Tile.Damaged) return null
     var current = connections(start).firstOrNull() ?: return null
     var previous = start
@@ -168,7 +165,7 @@ fun Map<C2, Tile>.checkLoopLength(start: C2): Int? {
     return counter
 }
 
-fun patchLoops(input: Map<C2, Tile>): Map<C2, Tile> {
+private fun patchLoops(input: Map<C2, Tile>): Map<C2, Tile> {
     // segment
     val damagedSegments = mutableSetOf<Set<C2>>()
     val damaged = mutableSetOf<C2>()
@@ -192,8 +189,8 @@ fun patchLoops(input: Map<C2, Tile>): Map<C2, Tile> {
         map.putAll(p.commonEntries())
     }
 
-    val remainingSegments = patches.map { it.map { segment -> segment.filter { (k, v) -> map[k] != v } } }
-        .map { segments ->
+    val remainingSegments =
+        patches.map { it.map { segment -> segment.filter { (k, v) -> map[k] != v } } }.map { segments ->
             segments.filter {
                 val patchedMap = map + it
                 it.keys.all { k -> patchedMap.checkLoopLength(k) == null }
@@ -207,7 +204,7 @@ fun patchLoops(input: Map<C2, Tile>): Map<C2, Tile> {
     return map
 }
 
-fun heavyRepair(input: Map<C2, Tile>): Map<C2, Tile> {
+private fun heavyRepair(input: Map<C2, Tile>): Map<C2, Tile> {
     val map = patchLoops(patchLoops(input)).toMutableMap()
 
     val visitable = map.values.count { it != Tile.Obstruction }
@@ -264,7 +261,7 @@ fun heavyRepair(input: Map<C2, Tile>): Map<C2, Tile> {
     return map
 }
 
-fun t2(input: Map<C2, Tile>): Long {
+private fun t2(input: Map<C2, Tile>): Long {
     val map = quickRepair(input)
 
     val repairedMap = heavyRepair(map)

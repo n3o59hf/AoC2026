@@ -14,6 +14,8 @@ data class C2(val x: Int, val y: Int) {
 
     operator fun div(divisor: Int) = C2(x / divisor, y / divisor)
 
+    fun neighbors4() = listOf(C2(x - 1, y), C2(x + 1, y), C2(x, y - 1), C2(x, y + 1))
+
     override fun toString() = "$x,$y"
 
     companion object {

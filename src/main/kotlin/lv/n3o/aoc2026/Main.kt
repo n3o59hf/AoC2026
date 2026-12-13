@@ -14,6 +14,7 @@ private val days: Map<Int, () -> Day<*, *>> = sortedMapOf(
     9 to ::day09,
     10 to ::day10,
     11 to ::day11,
+    12 to ::day12
 )
 
 @Suppress("RedundantNullableReturnType")

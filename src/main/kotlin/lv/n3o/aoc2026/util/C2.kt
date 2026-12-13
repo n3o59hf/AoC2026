@@ -1,6 +1,6 @@
 package lv.n3o.aoc2026.util
 
-data class C2(val x: Int, val y: Int) {
+data class C2(val x: Int, val y: Int) : Comparable<C2> {
 
     operator fun plus(other: C2) = C2(x + other.x, y + other.y)
 
@@ -18,8 +18,14 @@ data class C2(val x: Int, val y: Int) {
 
     override fun toString() = "$x,$y"
 
+    override fun compareTo(other: C2): Int = compareValuesBy(this, other, C2::x, C2::y)
+
     companion object {
         val ZERO = C2(0, 0)
+        val LEFT = C2(-1, 0)
+        val UP = C2(0, -1)
+        val RIGHT = C2(1, 0)
+        val DOWN = C2(0, 1)
         fun parse(input: String): C2 {
             val (x, y) = input.split(",").map(String::toInt)
             return C2(x, y)

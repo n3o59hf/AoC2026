@@ -17,9 +17,9 @@ private val days: Map<Int, () -> Day<*, *>> = sortedMapOf(
     12 to ::day12
 )
 
-@Suppress("RedundantNullableReturnType")
-private val specificDays: Set<Int>? = setOf(days.keys.max())
-//private val specificDays: Set<Int>? = null
+//@Suppress("RedundantNullableReturnType")
+//private val specificDays: Set<Int>? = setOf(days.keys.max())
+private val specificDays: Set<Int>? = null
 
 private fun runDay(number: Int, factory: () -> Day<*, *>) {
     println("=== Day %02d ===".format(number))
